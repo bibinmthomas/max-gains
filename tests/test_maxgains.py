@@ -41,14 +41,11 @@ def run(*argv):
 
 class CliTest(unittest.TestCase):
     def test_default_is_epley(self):
-        self.assertEqual(run("100", "5"), "Estimated 1RM: 116.7
-")
-        self.assertEqual(run("100", "5", "--formula", "epley"), "Estimated 1RM: 116.7
-")
+        self.assertEqual(run("100", "5"), "Estimated 1RM: 116.7\n")
+        self.assertEqual(run("100", "5", "--formula", "epley"), "Estimated 1RM: 116.7\n")
 
     def test_brzycki(self):
-        self.assertEqual(run("100", "10", "--formula", "brzycki"), "Estimated 1RM: 133.3
-")
+        self.assertEqual(run("100", "10", "--formula", "brzycki"), "Estimated 1RM: 133.3\n")
 
     def test_unknown_formula(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
